@@ -243,17 +243,10 @@ Item {
   function windowFor(p) {
     if (!p || Model.isAudioApp(p)) return null
     var want = Model.desktopId(p).toLowerCase()
-    var sameApp = 0
-    var allMpris = Mpris.players.values
-    for (var j = 0; j < allMpris.length; j++) {
-      var mp = allMpris[j]
-      if (!mp || Model.isProxy(mp)) continue
-      if (Model._sameAppId(Model.desktopId(mp), want)) sameApp++
-    }
     var all = ToplevelManager.toplevels.values
     var list = []
     for (var i = 0; i < all.length; i++) list.push({ appId: all[i].appId, title: all[i].title })
-    var idx = Model.pickWindow(list, want, String(p.trackTitle || ""), sameApp)
+    var idx = Model.pickWindow(list, want, String(p.trackTitle || ""))
     return idx >= 0 ? all[idx] : null
   }
 

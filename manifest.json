@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.iammhador.now-pulse",
   "name": "Now Pulse",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "iammhador",
   "license": "MIT",
   "description": "Now playing from every audio source in the bar: browsers, Spotify, mpv, VLC and more. Cover-colored player card with a chip per source, seek, play/pause, skip, shuffle, repeat and volume",

@@ -64,6 +64,7 @@ assert.equal(safeArtUrl('ftp://evil.example/a.png'), '')
 assert.equal(safeArtUrl('image://theme/icon'), '')
 assert.equal(safeArtUrl('data:text/html;base64,AAAA'), '')
 assert.equal(safeArtUrl('http://169.254.169.254/latest/meta-data'), '')
+assert.equal(safeArtUrl('http://x@169.254.169.254/latest/meta-data'), '')
 
 // siteName
 assert.equal(siteName('https://www.youtube.com/watch?v=x'), 'YouTube')
@@ -118,7 +119,9 @@ assert.equal(pickWindow(wins, 'zen', 'Hoor (Official Video)'), 2)
 assert.equal(pickWindow(wins, 'zen', 'Something else'), -1)          // no guessing
 assert.equal(pickWindow(wins.concat([{ appId: 'zen', title: 'Instagram — Zen Browser' }]), 'zen', 'Instagram'), -1)  // generic
 assert.equal(pickWindow(wins, 'brave-browser', 'Song'), 3)
-assert.equal(pickWindow(wins.concat([{ appId: 'zen', title: 'Picture-in-Picture' }]), 'zen', 'Hoor'), 4)
+// An untitled PiP window is never mirrored: it may be another (private) video
+assert.equal(pickWindow(wins.concat([{ appId: 'zen', title: 'Picture-in-Picture' }]), 'zen', 'Hoor'), 2)
+assert.equal(pickWindow([{ appId: 'zen', title: 'Picture-in-Picture' }], 'zen', 'Hoor (Official Video)'), -1)
 assert.equal(pickWindow(wins, 'mpv', 'x'), -1)
 assert.equal(pickWindow(wins, '', 'x'), -1)
 assert.equal(pickWindow(null, 'zen', 'x'), -1)
@@ -141,7 +144,12 @@ assert.equal(pickWindow(titledPips, 'firefox', 'Hoor (Official Video)'), 1)
 // Generic or empty track titles never capture an untitled PiP, nor do multiple same-app browser instances
 assert.equal(pickWindow([{ appId: 'firefox', title: 'Picture-in-Picture' }], 'firefox', 'Instagram'), -1)
 assert.equal(pickWindow([{ appId: 'firefox', title: 'Picture-in-Picture' }], 'firefox', ''), -1)
-assert.equal(pickWindow([{ appId: 'firefox', title: 'Picture-in-Picture' }], 'firefox', 'Hoor (Official Video)', 2), -1)
+assert.equal(pickWindow([{ appId: 'firefox', title: 'Picture-in-Picture' }], 'firefox', 'Hoor (Official Video)'), -1)
+// A titled PiP that names the track beats the tab
+assert.equal(pickWindow([
+  { appId: 'firefox', title: 'Hoor (Official Video) - YouTube — Mozilla Firefox' },
+  { appId: 'firefox', title: 'Picture-in-Picture - Hoor (Official Video)' }
+], 'firefox', 'Hoor (Official Video)'), 1)
 // Two non-PiP windows matching the same title are ambiguous
 assert.equal(pickWindow([
   { appId: 'firefox', title: 'Hoor (Official Video) — Mozilla Firefox' },

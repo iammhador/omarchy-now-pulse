@@ -142,7 +142,7 @@ function safeArtUrl(url) {
   if (u === "" || u.length > 4096) return ""
   if (/^file:\/\/(?:localhost)?\//i.test(u)) return u
   if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(u)) return u
-  var m = /^https?:\/\/([^\/?#:\[\]]+|\[[0-9a-fA-F:]+\])(?::(\d+))?(?:[\/?#]|$)/i.exec(u)
+  var m = /^https?:\/\/([^\/?#:@\[\]]+|\[[0-9a-fA-F:]+\])(?::(\d+))?(?:[\/?#]|$)/i.exec(u)
   if (!m) return ""
   var host = m[1].toLowerCase().replace(/^\[|\]$/g, "")
   if (/^(?:169\.254\.|0\.0\.0\.0$|::?$|fe[89ab][0-9a-f]:|metadata\.google\.internal$)/i.test(host)) return ""
@@ -167,33 +167,29 @@ function _isPipTitle(title) {
 }
 
 // The window showing this player's video, as an index into `windows`
-// ([{appId, title}]), or -1 when it can't be told for sure. A
-// Picture-in-Picture window is preferred when unambiguous, otherwise the
-// single window whose active tab holds the non-generic track title.
-// Multiple PiP windows or multiple same-app instances require the track
-// title in the PiP title itself so unrelated private windows never leak.
-function pickWindow(windows, appId, trackTitle, sameAppPlayers) {
+// ([{appId, title}]), or -1 when it can't be told for sure. Only a window
+// whose own title names the (non-generic) track can be picked: a
+// Picture-in-Picture window that names it wins, otherwise the one tab
+// window that does. An untitled "Picture-in-Picture" window is never
+// picked, since it may be playing anything, possibly private. Two
+// candidates are ambiguous and give -1. Never "any window of the app".
+function pickWindow(windows, appId, trackTitle) {
   var want = String(appId || "").toLowerCase()
   if (!windows || want === "") return -1
-  var generic = isGenericTitle(trackTitle, "")
   var t = String(trackTitle || "").toLowerCase().trim().slice(0, 40)
-  var pip = []
+  if (t === "" || isGenericTitle(trackTitle, "")) return -1
   var pipMatched = []
   var titled = []
   for (var i = 0; i < windows.length; i++) {
     var w = windows[i]
     if (!w || !_sameAppId(w.appId, want)) continue
     var title = String(w.title || "").toLowerCase()
-    if (_isPipTitle(title)) {
-      pip.push(i)
-      if (!generic && t !== "" && title.indexOf(t) !== -1) pipMatched.push(i)
-      continue
-    }
-    if (!generic && t !== "" && title.indexOf(t) !== -1) titled.push(i)
+    if (title.indexOf(t) === -1) continue
+    if (_isPipTitle(title)) pipMatched.push(i)
+    else titled.push(i)
   }
   if (pipMatched.length === 1) return pipMatched[0]
   if (pipMatched.length > 1) return -1
-  if (pip.length === 1 && !generic && t !== "" && !(Number(sameAppPlayers) > 1)) return pip[0]
   if (titled.length === 1) return titled[0]
   return -1
 }

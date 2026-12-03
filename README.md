@@ -96,7 +96,7 @@ Turn it off with `trackToast false`, or change how long it stays with `toastSeco
 - **Video:** for browsers and video players, the Cover / Video switch replaces the cover with a **live view of the playing window**, and the card widens.
   - Scroll to zoom in on the video, drag to frame it, right-click to reset. The framing is remembered for each app.
   - Click to play/pause; double-click to jump to the app.
-  - A Picture-in-Picture window is used when one is open, since it's only the video.
+  - A Picture-in-Picture window is used when its title names the video. An untitled one is never mirrored, since it could be playing something else.
   - If the video plays in a background tab, the card says so. In Zen/Firefox, **Bring it forward** selects that tab and returns you to the workspace you were on. Chromium browsers (Brave, Chrome) can't do this, so switch to the tab yourself.
 - **Source line:** shows where the sound comes from, e.g. `YouTube · Zen`, with the platform's glyph.
 - **No cover art?** A site's logo is never blown up as the cover. With a confidently matched window the card opens in Video; otherwise it shows a title card with the platform glyph.
@@ -104,7 +104,7 @@ Turn it off with `trackToast false`, or change how long it stays with `toastSeco
   - Shuffle and repeat are hidden when the source can't do them.
   - Live streams show a LIVE pill instead of a seek bar. A player that simply doesn't share a timeline (Zen and Firefox never do) gets no seek bar and no LIVE pill.
   - Actions a site doesn't support say so ("Can't skip on Instagram") instead of doing nothing.
-- **Video is only offered for the right window:** a Picture-in-Picture window, or the window whose tab is this video. When that can't be told, for example a generic title like "Instagram" or the tab sitting in the background, the switch says so instead of mirroring the wrong page.
+- **Video is only offered for the right window:** a Picture-in-Picture window or tab whose title names this video. When that can't be told, for example a generic title like "Instagram" or the tab sitting in the background, the switch says so instead of mirroring the wrong page.
 - **Seek bar:** with a time bubble. Hidden for live streams.
 - **Controls:**
   - shuffle · previous · play/pause · next · repeat

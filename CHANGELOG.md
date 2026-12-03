@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+- **Privacy (marketplace #15839):** the video view only mirrors a window whose own title names the playing track. An untitled Picture-in-Picture window is never mirrored, and two matching windows count as ambiguous, so another (possibly private) video can't show up in the card. Video opens by itself only for a verified window whose tab is in front.
+- **Safer cover cache** (with thanks to @codesdilkhush): http/https only, a 10 MB cap, atomic downloads into a private folder that honors `$XDG_CACHE_HOME`, no stale cover after a quick skip, and unsafe art URLs ignored.
+- Control characters stripped from titles; the MPRIS bus name checked before "Bring it forward".
+- Fixes: settings clamped to their ranges, a cancelled seek drag no longer sticks, the card opens on one monitor only, keys in the card no longer leak to the bar.
+
 ## 1.1.0
 
 - **Pop-up on track change:** a small card under the bar with the cover, title, artist and source. Quiet during Do Not Disturb, over fullscreen windows and while you're looking at the playing app. Settings `trackToast` and `toastSeconds`; IPC `toast`.
